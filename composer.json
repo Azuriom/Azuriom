@@ -17,22 +17,22 @@
         "laravel/socialite": "^5.4",
         "laravel/tinker": "^2.10.1",
         "laravel/ui": "^4.5",
-        "phrity/websocket": "^3.2",
+        "phrity/websocket": "^4.1.0",
         "pragmarx/google2fa": "^9.0",
         "symfony/filesystem": "^7.0",
         "thecoati/socialite-cfx-provider": "^1.0",
         "thedudeguy/rcon": "^1.0",
         "truckersmp/steam-socialite": "^1.4",
-        "xpaw/php-source-query-class": "^4.0"
+        "xpaw/php-source-query-class": "^6.0"
     },
     "require-dev": {
         "barryvdh/laravel-debugbar": "^3.6.6",
         "fakerphp/faker": "^1.23",
         "laravel/pail": "^1.2.2",
-        "laravel/pint": "~1.27.1",
+        "laravel/pint": "~1.32.3",
         "mockery/mockery": "^1.6",
         "nunomaduro/collision": "^8.6",
-        "phpunit/phpunit": "^11.5.3",
+        "phpunit/phpunit": "^11.5.50",
         "spatie/laravel-ignition": "^2.0"
     },
     "autoload": {
@@ -104,6 +104,9 @@
             "pestphp/pest-plugin": true,
             "php-http/discovery": true,
             "funkjedi/composer-include-files": true
+        },
+        "platform": {
+            "php": "8.3"
         }
     },
     "minimum-stability": "stable",

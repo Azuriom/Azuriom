@@ -367,7 +367,7 @@ class ProfileController extends Controller
         ]);
 
         $user = $request->user();
-        $money = $request->input('money');
+        $money = round($request->input('money'), 2);
 
         $column = game()->userPrimaryAttribute()->value;
         $receiver = User::where($column, $request->input('name'))->first();

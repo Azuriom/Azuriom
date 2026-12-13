@@ -7,6 +7,7 @@ use Azuriom\Models\Page;
 use Azuriom\Models\Post;
 use Azuriom\Models\User;
 use Azuriom\Notifications\AlertNotificationChannel;
+use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Pagination\Paginator;
@@ -37,6 +38,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        AuthenticationException::redirectUsing(fn () => route('login'));
+
         Paginator::useBootstrapFive();
 
         JsonResource::withoutWrapping();

@@ -4,6 +4,7 @@ namespace Azuriom\Games\Steam\Servers\Protocol;
 
 use WebSocket\Client;
 use WebSocket\Configuration;
+use WebSocket\Middleware\CloseHandler;
 
 /**
  * A Rust RCON client implementation in PHP.
@@ -21,7 +22,8 @@ class RustRcon
     {
         $config = new Configuration(timeout: $timeout);
 
-        $this->client = new Client("ws://{$host}:{$port}/{$password}", $config);
+        $this->client = (new Client("ws://{$host}:{$port}/{$password}", $config))
+            ->addMiddleware(new CloseHandler());
     }
 
     /**

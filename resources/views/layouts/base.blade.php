@@ -67,6 +67,8 @@
 <footer class="text-center text-bg-dark mt-auto py-4">
     <div class="copyright">
         <div class="container">
+            {{-- Removing or hiding the Azuriom copyright notice (`@lang('messages.copyright')`) is prohibited under the Azuriom license --}}
+            {{-- See https://github.com/Azuriom/Azuriom/blob/master/LICENSE_APPENDIX for more information --}}
             <p>{{ str_replace('{year}', date('Y'), setting('copyright')) }} | @lang('messages.copyright')</p>
 
             @foreach(social_links() as $link)

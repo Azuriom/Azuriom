@@ -11,7 +11,7 @@ class Azuriom
      *
      * @var string
      */
-    private const VERSION = '1.2.13';
+    private const VERSION = '1.2.14';
 
     /**
      * Get the current version of Azuriom CMS.

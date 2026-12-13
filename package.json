@@ -14,7 +14,7 @@
         "bootstrap": "^5.1.0",
         "bootstrap-icons": "^1.8.1",
         "chart.js": "^4.3.2",
-        "concurrently": "^9.0.1",
+        "concurrently": "^10.0.3",
         "easymde": "^2.14.0",
         "flatpickr": "^4.6.9",
         "laravel-vite-plugin": "^3.1",
