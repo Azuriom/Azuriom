@@ -31,6 +31,7 @@ class Setting extends Model
      */
     private static array $jsonEncoded = [
         'maintenance.paths',
+        'registration.commands',
         'themes.config.*',
     ];
 

@@ -82,6 +82,11 @@
                                         </a>
                                     </li>
                                 @endif
+                                <li class="sidebar-item {{ add_active('admin.settings.registration-commands') }}">
+                                    <a class="sidebar-link" href="{{ route('admin.settings.registration-commands') }}">
+                                        {{ trans('admin.nav.settings.registration_commands') }}
+                                    </a>
+                                </li>
                                 <li class="sidebar-item {{ add_active('admin.settings.mail') }}">
                                     <a class="sidebar-link" href="{{ route('admin.settings.mail') }}">
                                         {{ trans('admin.nav.settings.mail') }}

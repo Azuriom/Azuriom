@@ -45,6 +45,9 @@ Route::prefix('settings')->name('settings.')->middleware('can:admin.settings')->
     Route::post('/auth/update', [SettingsController::class, 'updateauth'])->name('auth.update');
     Route::post('/security/update', [SettingsController::class, 'updateSecurity'])->name('security.update');
 
+    Route::get('/registration-commands', [SettingsController::class, 'registrationCommands'])->name('registration-commands');
+    Route::post('/registration-commands/update', [SettingsController::class, 'updateRegistrationCommands'])->name('registration-commands.update');
+
     Route::get('/mail', [SettingsController::class, 'mail'])->name('mail');
     Route::post('/mail/update', [SettingsController::class, 'updateMail'])->name('mail.update');
     Route::post('/mail/test', [SettingsController::class, 'sendTestMail'])->name('mail.send');

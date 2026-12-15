@@ -21,6 +21,7 @@ return [
             'performances' => 'Performances',
             'home' => 'Accueil',
             'auth' => 'Authentification',
+            'registration_commands' => 'Commandes à l’inscription',
             'mail' => 'Mail',
             'maintenance' => 'Maintenance',
             'social' => 'Réseaux sociaux',
@@ -188,6 +189,17 @@ return [
             'user_change_name' => 'Permettre aux utilisateurs de changer leur pseudo depuis le profil.',
             'user_avatar' => 'Permettre aux utilisateurs de mettre leur propre avatar depuis le profil.',
             'user_delete' => 'Permettre aux utilisateurs de supprimer leur compte depuis le profil.',
+        ],
+
+        'registration_commands' => [
+            'title' => 'Commandes du serveur à l’inscription',
+            'enabled' => 'Exécuter des commandes lorsqu’un utilisateur s’inscrit',
+            'info' => 'Jusqu’à 20 commandes sont envoyées au serveur sélectionné après la création du compte. Une erreur de commande n’empêchera pas l’inscription.',
+            'server' => 'Serveur',
+            'commands' => 'Commandes',
+            'add' => 'Ajouter une commande',
+            'remove' => 'Supprimer la commande',
+            'placeholders' => 'Variables disponibles : <code>{username}</code>, <code>{player}</code> et <code>{name}</code>. Les autres variables spécifiques au jeu prises en charge pour les commandes peuvent également être utilisées.',
         ],
 
         'mail' => [
