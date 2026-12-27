@@ -3,7 +3,6 @@
 namespace Azuriom\Support;
 
 use Illuminate\Support\Facades\App;
-use Illuminate\Support\Str;
 use InvalidArgumentException;
 use RuntimeException;
 
@@ -23,17 +22,25 @@ class EnvEditor
         }
 
         foreach ($values as $key => $value) {
-            $oldValue = self::getOldValue($content, $key);
+            $line = $key.'='.self::formatValue($key, (string) $value);
 
-            if ($oldValue === null) {
+            // Only match whole lines, and use a callback so that '$' and '\'
+            // in the value are not interpreted as replacement references.
+            $content = preg_replace_callback(
+                '/^'.preg_quote($key, '/').'=[^\r\n]*/m',
+                fn () => $line,
+                $content,
+                -1,
+                $count
+            );
+
+            if ($content === null) {
+                throw new RuntimeException("Unable to update the key '{$key}' in .env file: ".preg_last_error_msg());
+            }
+
+            if ($count === 0) {
                 throw new InvalidArgumentException("No value match the key '{$key}'");
             }
-
-            if (Str::contains($value, [' ', '#'])) {
-                $value = '"'.$value.'"';
-            }
-
-            $content = str_replace("{$key}={$oldValue}", "{$key}={$value}", $content);
         }
 
         if (file_put_contents($envPath, $content) === false) {
@@ -41,14 +48,28 @@ class EnvEditor
         }
     }
 
-    protected static function getOldValue(string $envContents, string $key): ?string
+    /**
+     * Format a value so that it always stays on a single line,
+     * and is read back by dotenv exactly as it was given.
+     */
+    protected static function formatValue(string $key, string $value): string
     {
-        preg_match("/^{$key}=[^\r\n]*/m", $envContents, $matches);
-
-        if (count($matches)) {
-            return substr($matches[0], strlen($key) + 1);
+        // The value is not included in the message as it may be a secret.
+        if (str_contains($value, "\0")) {
+            throw new InvalidArgumentException("The value for the .env key '{$key}' contains a null byte (\\0), which is not allowed in environment variables");
         }
 
-        return null;
+        // Simple values can safely be written without quotes.
+        if (preg_match('/\A[A-Za-z0-9_.:\/+=@,-]*\z/', $value)) {
+            return $value;
+        }
+
+        return '"'.strtr($value, [
+            '\\' => '\\\\',
+            '"' => '\\"',
+            '$' => '\\$',
+            "\r" => '\\r',
+            "\n" => '\\n',
+        ]).'"';
     }
 }

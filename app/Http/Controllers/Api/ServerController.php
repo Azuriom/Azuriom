@@ -115,7 +115,7 @@ class ServerController extends Controller
             'email' => ['sometimes', 'nullable', 'max:100', 'unique:users'],
             'game_id' => ['required', 'string', 'max:100', 'unique:users'],
             'password' => ['sometimes', 'string'],
-            'ip' => ['sometimes', 'exclude', 'nullable'],
+            'ip' => ['sometimes', 'nullable', 'exclude'],
         ]);
 
         $name = $request->input('name');
@@ -154,7 +154,7 @@ class ServerController extends Controller
 
         $user = User::where('game_id', $request->input('game_id'))->firstOrFail();
 
-        if ($user->isAdmin()) {
+        if ($this->isProtected($user)) {
             return response()->noContent();
         }
 
@@ -182,7 +182,7 @@ class ServerController extends Controller
 
         $user = User::where('game_id', $request->input('game_id'))->firstOrFail();
 
-        if ($user->isAdmin()) {
+        if ($this->isProtected($user)) {
             return response()->noContent();
         }
 
@@ -269,5 +269,12 @@ class ServerController extends Controller
                 ];
             })
             ->values();
+    }
+
+    protected function isProtected(User $user): bool
+    {
+        // AzLink servers are trusted to manage player credentials, including
+        // delegated staff accounts. Only full administrator accounts are excluded.
+        return $user->isAdmin();
     }
 }
