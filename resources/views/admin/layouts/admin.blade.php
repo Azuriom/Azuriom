@@ -64,7 +64,7 @@
                                 <i class="bi bi-gear"></i>
                                 <span>{{ trans('admin.nav.settings.heading') }}</span>
                             </a>
-                            <ul id="collapseSettings" class="sidebar-dropdown list-unstyled collapse {{ Route::is('admin.settings.*', 'admin.social-links.*') ? 'show' : ''}}" data-parent="#accordionSidebar">
+                            <ul id="collapseSettings" class="sidebar-dropdown list-unstyled collapse {{ Route::is('admin.settings.*', 'admin.social-links.*') ? 'show' : ''}}" data-bs-parent="#accordionSidebar">
                                 <li class="sidebar-item {{ add_active('admin.settings.index') }}">
                                     <a class="sidebar-link" href="{{ route('admin.settings.index') }}">
                                         {{ trans('admin.nav.settings.global') }}
@@ -246,7 +246,7 @@
                                         <i class="{{ $navItem['icon'] }}"></i>
                                         <span>{{ $navItem['name'] }}</span>
                                     </a>
-                                    <ul id="collapse{{ ucfirst($navId) }}" class="sidebar-dropdown list-unstyled collapse @if(isset($navItem['route']) && Route::is($navItem['route'])) show @endif" data-parent="#accordionSidebar">
+                                    <ul id="collapse{{ ucfirst($navId) }}" class="sidebar-dropdown list-unstyled collapse @if(isset($navItem['route']) && Route::is($navItem['route'])) show @endif" data-bs-parent="#accordionSidebar">
                                         @foreach($navItem['items'] ?? [] as $route => $subItem)
                                             @if(! isset($subItem['permission']) || Gate::check($subItem['permission']))
                                                 <li class="sidebar-item {{ add_active($route) }}">
