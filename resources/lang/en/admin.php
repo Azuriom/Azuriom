@@ -21,6 +21,7 @@ return [
             'performances' => 'Performance',
             'home' => 'Home',
             'auth' => 'Authentication',
+            'registration_commands' => 'Registration commands',
             'mail' => 'Mail',
             'maintenance' => 'Maintenance',
             'social' => 'Social links',
@@ -188,6 +189,17 @@ return [
             'user_change_name' => 'Allow users to change username from their profile',
             'user_avatar' => 'Allow users to upload their own avatar in their profile',
             'user_delete' => 'Allow users to delete their account from their profile',
+        ],
+
+        'registration_commands' => [
+            'title' => 'Registration server commands',
+            'enabled' => 'Run commands when a user registers',
+            'info' => 'Up to 20 commands are sent to the selected server after a new account is created. A command error will not prevent registration.',
+            'server' => 'Server',
+            'commands' => 'Commands',
+            'add' => 'Add command',
+            'remove' => 'Remove command',
+            'placeholders' => 'Available placeholders include <code>{username}</code>, <code>{player}</code>, and <code>{name}</code>. Other game-specific placeholders supported by server commands can also be used.',
         ],
 
         'mail' => [

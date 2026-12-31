@@ -5,6 +5,7 @@ namespace Azuriom\Http\Controllers\Admin;
 use Azuriom\Http\Controllers\Controller;
 use Azuriom\Models\ActionLog;
 use Azuriom\Models\Image;
+use Azuriom\Models\Server;
 use Azuriom\Models\Setting;
 use Azuriom\Notifications\TestMail;
 use Azuriom\Support\Files;
@@ -304,6 +305,83 @@ class SettingsController extends Controller
             'force2fa' => setting('admin.force_2fa'),
             'canForce2fa' => $request->user()->hasTwoFactorAuth(),
         ]);
+    }
+
+    /**
+     * Show the automatic registration command settings.
+     */
+    public function registrationCommands()
+    {
+        $configuration = setting('registration.commands', []);
+
+        if (! is_array($configuration)) {
+            $configuration = [];
+        }
+
+        $commands = $configuration['commands'] ?? [];
+
+        if (! is_array($commands)) {
+            $commands = [];
+        }
+
+        return view('admin.settings.registration-commands', [
+            'servers' => Server::executable()->get(),
+            'enabled' => $configuration['enabled'] ?? false,
+            'serverId' => $configuration['server_id'] ?? null,
+            'commands' => $commands,
+        ]);
+    }
+
+    /**
+     * Update the automatic registration command settings.
+     *
+     * @throws \Illuminate\Validation\ValidationException
+     */
+    public function updateRegistrationCommands(Request $request)
+    {
+        $executableServers = Server::executable()->pluck('id')->all();
+        $validated = $this->validate($request, [
+            'enabled' => ['nullable', 'in:1'],
+            'server_id' => ['required_if:enabled,1', 'nullable', 'integer', Rule::in($executableServers)],
+            'commands' => ['required_if:enabled,1', 'array', 'min:1', 'max:20'],
+            'commands.*' => ['required_if:enabled,1', 'nullable', 'string', 'max:500', 'not_regex:/[\x00-\x1F\x7F]/'],
+        ]);
+
+        $commands = collect($validated['commands'] ?? [])
+            ->filter(fn ($command) => is_string($command) && trim($command) !== '')
+            ->values()
+            ->all();
+
+        $settings = [
+            'registration.commands' => [
+                'enabled' => $request->boolean('enabled'),
+                'server_id' => isset($validated['server_id']) ? (int) $validated['server_id'] : null,
+                'commands' => $commands,
+            ],
+        ];
+
+        $old = Setting::updateSettings($settings);
+        $previousConfiguration = is_array($old['registration.commands'])
+            ? $old['registration.commands']
+            : [];
+        $newConfiguration = $settings['registration.commands'];
+        $previousCommands = $previousConfiguration['commands'] ?? [];
+
+        ActionLog::log('settings.updated')?->createEntries(
+            [
+                'enabled' => (bool) ($previousConfiguration['enabled'] ?? false),
+                'server_id' => $previousConfiguration['server_id'] ?? null,
+                'command_count' => is_array($previousCommands) ? count($previousCommands) : 0,
+            ],
+            [
+                'enabled' => $newConfiguration['enabled'],
+                'server_id' => $newConfiguration['server_id'],
+                'command_count' => count($newConfiguration['commands']),
+            ],
+        );
+
+        return to_route('admin.settings.registration-commands')
+            ->with('success', trans('admin.settings.updated'));
     }
 
     /**

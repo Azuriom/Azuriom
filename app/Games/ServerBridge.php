@@ -75,6 +75,7 @@ abstract class ServerBridge
         }
 
         return str($command)
+            ->replace('{username}', $user->name)
             ->replace('{player}', $user->name)
             ->replace('{name}', $user->name);
     }
